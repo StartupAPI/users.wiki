@@ -1,4 +1,4 @@
-This document describes coding style for the project and is loosely based on [http://pear.php.net/manual/en/standards.php PEAR coding standards].
+This document describes coding style for the project and is loosely based on [PEAR coding standards](http://pear.php.net/manual/en/standards.php).
 
 ***
 
