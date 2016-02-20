@@ -1,6 +1,8 @@
-This wiki serves as collection of information around various topics of interest for web application / online startup developers / founders.
+This wiki documents [Startup API](https://github.com/StartupAPI/users/) open source project.
 
-It is also a place for [Startup API](https://github.com/StartupAPI/users/) open source project documentation.
+It also serves as a collection of information around various topics of interest for web application / online startup developers / founders.
+
+***
 
 ## Documentation
 * [[Installation]]
@@ -18,6 +20,8 @@ It is also a place for [Startup API](https://github.com/StartupAPI/users/) open 
 * [Auto-generated code documentation](http://startupapi.com/docs/) (using [PHPDoc](http://startupapi.com/docs/phpdoc/) or [ApiGen](http://startupapi.com/docs/apigen/))
 </div>
 
+***
+
 ## Topics
 When building online startup or just web application, you need to care about many different things including:
 * [[Security]]
@@ -34,6 +38,8 @@ When building online startup or just web application, you need to care about man
 * [[Pricing and Payments]]
 * [[Service Providers]]
 * [[Existing Tools]]
+
+***
 
 ## You can help
 This is a community project and you can help too.
