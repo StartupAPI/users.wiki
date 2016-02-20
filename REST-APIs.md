@@ -63,18 +63,18 @@ HTTP response code will also be set to a corresponding error code.
 ## Implementing your own endpoints
 Your application can expose it's own APIs through the same mechanism and benefit from all the authentication methods and handling infrastructure that is already built for Startup API's own infrastructure.
 
-=== Implementing Endpoints ===
-In order to implement your own endpoint you need to subclass <code>[https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php \StartupAPI\API\Endpoint]</code> class or one of it's subclasses, e.g. <code>\StartupAPI\API\AuthenticatedEndpoint</code>.
+### Implementing Endpoints
+In order to implement your own endpoint you need to subclass [`\StartupAPI\API\Endpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php) class or one of it's subclasses, e.g. [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/AuthenticatedEndpoint.php).
 
-==== Implement constructor ====
-===== Call Parent's Constructor =====
+#### Implement constructor
+##### Call Parent's Constructor
 In your implementation call parent's constructor and specify following parameters:
-* <code>$slug</code> - URL-friendly ID that should start with the slash can contain slashes, dashes, latin letters and numbers, e.g. <code>/v1/student</code>
-* <code>$description</code> - description of the endpoint to be displayed on documentation page
+* `$slug` - URL-friendly unique identifier (slug) that should start with the slash can contain slashes, dashes, latin letters and numbers, e.g. `/v1/student`
+* `$description` - description of the endpoint to be displayed on documentation page
 
-===== Set Endpoint Parameters =====
-If your method supports parameters, you should register them in constructor by setting <code>$this->param</code> to an associative array of name-value pairs:
-<source lang="php">
+##### Set Endpoint Parameters
+If your method supports parameters, you should register them in constructor by setting `$this->param` to an associative array of name-value pairs:
+```php
 public function __construct() {
 	parent::__construct('/v1/student', 'Create new student under specified account');
 
@@ -82,41 +82,41 @@ public function __construct() {
 		'account_id' => new \StartupAPI\API\Parameter("Account ID", 1),
 		'name' => new \StartupAPI\API\Parameter("Student Name", "John Smith")
 	});
-</source>
+```
 
-==== Override <code>call()</code> method ====
-Implementing the endpoint is as simple as overriding <code>call()</code> PHP method.
+#### Override `call()` method
+Implementing the endpoint is as simple as overriding `call()` PHP method.
 
-First line should be calling parent's <code>call()</code> method 
-<source lang="php">
+First line should be calling parent's `call()` method 
+```php
 public function call($values, $raw_request_body = null) {
 	parent::call($values);
 	...
 }
-</source>
+```
 
-===== Getting User Object =====
-If you subclassed <code>\StartupAPI\API\AuthenticatedEndpoint</code> then you can easily get currently authenticated [https://github.com/StartupAPI/users/blob/master/classes/User.php user] by capturing the value returned from parent's <code>call()</code> method.
+##### Getting User Object
+If you subclassed [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/AuthenticatedEndpoint.php) then you can easily get currently authenticated [user](https://github.com/StartupAPI/users/blob/master/classes/User.php) by capturing the value returned from parent's `call()` method.
 
-<source lang="php">
+```php
 public function call($values, $raw_request_body = null) {
 	$user = parent::call($values);
 
 	$name = $user->getName();
 	...
 }
-</source>
+```
 
-==== Return value ====
+#### Return value
 Return value for the call is a simple nested associative array with any level of nesting.
 
-It will be combined with some request-related metadata and returned as a value to <code>result</code> key in JSON payload.
+It will be combined with some request-related metadata and returned as a value to `result` key in JSON payload.
 
-==== ObjectNotFoundException ====
-You can throw <code>ObjectNotFoundException</code> to indicate that object requested was not found in the system (will return 404)
+#### ObjectNotFoundException
+You can throw `ObjectNotFoundException`> to indicate that object requested was not found in the system (will return 404)
 
-==== Sample Implementation ====
-<source lang="php">
+#### Sample Implementation
+```php
 namespace MyApp\API\Student;
 class Create extends \StartupAPI\API\AuthenticatedEndpoint {
 
@@ -139,22 +139,22 @@ class Create extends \StartupAPI\API\AuthenticatedEndpoint {
 	}
 
 }
-</source>
+```
 
-=== Register Your Endpoint ===
-After you implemented an endpoint class, you need to register and instance of it with Startup API in your <code>users_config.php</code> file.
+### Register Your Endpoint
+After you implemented an endpoint class, you need to register and instance of it with Startup API in your `users_config.php` file.
 
-==== Create API Namespace ====
+#### Create API Namespace
 In order to register an endpoint, you first need to create an API Namespace object representing all of your calls:
 
-<source lang="php">
+```php
 require_once(__DIR__ . '/users/classes/API/EndpointNameSpace.php');
 $my_api_namespace = new \StartupAPI\API\EndpointNameSpace('myapp', 'My app API', 'API endpoints for my application');
-</source>
+```
 
-==== Register Endpoint Instance ====
-<source lang="php">
+#### Register Endpoint Instance
+```php
 require_once(__DIR__ . '/users/classes/API/Endpoint.php');
 require_once(__DIR__ . '/classes/API/Student/Create.php');
 \StartupAPI\API\Endpoint::register($my_api_namespace, 'GET', new \MyApp\API\Student\Create());
-</source>
+```
