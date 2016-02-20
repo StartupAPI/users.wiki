@@ -64,7 +64,7 @@ HTTP response code will also be set to a corresponding error code.
 Your application can expose it's own APIs through the same mechanism and benefit from all the authentication methods and handling infrastructure that is already built for Startup API's own infrastructure.
 
 ### Implementing Endpoints
-In order to implement your own endpoint you need to subclass [`\StartupAPI\API\Endpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php) class or one of it's subclasses, e.g. [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/AuthenticatedEndpoint.php).
+In order to implement your own endpoint you need to subclass [`\StartupAPI\API\Endpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php) class or one of it's subclasses, e.g. [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php#L244).
 
 #### Implement constructor
 ##### Call Parent's Constructor
@@ -96,7 +96,7 @@ public function call($values, $raw_request_body = null) {
 ```
 
 ##### Getting User Object
-If you subclassed [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/AuthenticatedEndpoint.php) then you can easily get currently authenticated [user](https://github.com/StartupAPI/users/blob/master/classes/User.php) by capturing the value returned from parent's `call()` method.
+If you subclassed [`\StartupAPI\API\AuthenticatedEndpoint`](https://github.com/StartupAPI/users/blob/master/classes/API/Endpoint.php#L244) then you can easily get currently authenticated [user](https://github.com/StartupAPI/users/blob/master/classes/User.php) by capturing the value returned from parent's `call()` method.
 
 ```php
 public function call($values, $raw_request_body = null) {
