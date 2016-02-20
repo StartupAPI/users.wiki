@@ -3,9 +3,9 @@ This wiki serves as collection of information around various topics of interest 
 It is also a place for [Startup API](https://github.com/StartupAPI/users/) open source project documentation.
 
 ## Documentation
-* [[Startup API/Installation|Installation]]
-* [[Startup API/Feature Management|Feature Management]]
-* [[API|REST APIs]]
+* [[Installation]]
+* [[Feature Management]]
+* [[REST APIs]]
 
 ## Sample apps
 * [Theme Usage Example](http://startupapi.com/samples/theme-example/), code [on Github](https://github.com/StartupAPI/theme-example/)
@@ -14,7 +14,7 @@ It is also a place for [Startup API](https://github.com/StartupAPI/users/) open 
 * [Sample Meetup Application](http://startupapi.com/samples/meetup/), code [on Github](https://github.com/StartupAPI/sample-meetup-app/blob/master/index.php)
 
 ## For developers
-* [[Startup API/Coding Style|Coding Style]]
+* [[Coding Style]]
 * [Auto-generated code documentation](http://startupapi.com/docs/) (using [PHPDoc](http://startupapi.com/docs/phpdoc/) or [ApiGen](http://startupapi.com/docs/apigen/))
 </div>
 
