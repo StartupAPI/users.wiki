@@ -1,5 +1,3 @@
-# Startup API
-
 This wiki serves as collection of information around various topics of interest for web application / online startup developers / founders.
 
 It is also a place for [Startup API](https://github.com/StartupAPI/users/) open source project documentation.
