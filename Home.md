@@ -22,13 +22,12 @@ It also serves as a collection of information around various topics of interest 
 
 ***
 
-## Topics
+## Resources
 When building online startup or just web application, you need to care about many different things including:
 * [[Security]]
 * [[Usability]]
-* [[Analytics]]
+* [[Analytics Resources]]
 * [[Operations]]
-* [[Feature management]]
 * [[Identity]]
 * [[APIs]]
 * [[Privacy]]
