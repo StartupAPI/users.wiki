@@ -1,6 +1,6 @@
-@TODO: Why security is important? ...
+**@TODO**: Why security is important? ...
 
-## Links ==
+## Links
 * [Protecting passwords from password guessing techniques](https://sites.google.com/site/oauthgoog/Home/passwordentropy)
 * [The Usability of Passwords](http://www.baekdal.com/insights/password-security-usability)
  * [The Usability of Passwords - FAQ](http://www.baekdal.com/insights/the-usability-of-passwords-faq)
