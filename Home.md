@@ -29,7 +29,7 @@ When building online startup or just web application, you need to care about man
 * [[Analytics Resources]]
 * [[Operations]]
 * [[Identity]]
-* [[APIs]]
+* [[APIs|API resources]]
 * [[Privacy]]
 * [[Game mechanics]]
 * [[Messaging]]
