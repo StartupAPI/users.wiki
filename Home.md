@@ -41,4 +41,4 @@ When building online startup or just web application, you need to care about man
 ***
 
 ## You can help
-This is a community project and you can help too.
+This is a community project and [[you can help too|Contributing to this wiki]].
