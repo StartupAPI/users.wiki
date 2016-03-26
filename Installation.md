@@ -81,9 +81,7 @@ Run make to generate database tables and other submodules and files required by 
 When completed you will see the following
 
     ...
-    Upgraded to v.26
-    Upgraded to v.27
-    php aggregatepoints.php
+    [*** SUCCESS ***] Installation and upgrade of Startup API completed successfully
 
 ### Without make
 If you do not have make installed on your system, you can get the [latest downloadable package](https://github.com/StartupAPI/users/releases) (which contains all files including submodules) instead of checking code out of the repository.
