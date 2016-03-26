@@ -152,7 +152,7 @@ $user_id = $current_user->getID();
 You will most likely want to show a login menu in the top-right corner of your page. You can do it by simply calling `StartupAPI::power_strip()` function like so:
 
 ```php
-<div style="float: right"><?php StartupAPI::power_strip() ?></div>
+<?php StartupAPI::power_strip() ?>
 ```
 
 ### Use Accounts
