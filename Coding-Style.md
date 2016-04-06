@@ -58,7 +58,7 @@ Use `<?php` and regular echo command `<?php echo` instead of short open tag and 
 ***
 
 ## `__DIR__`
-When you need to refer to another file within the project (e.g. to include it or read from disk), please use PHP  `__DIR__` [magic constant](http://us2.php.net/manual/en/language.constants.predefined.php) (with `[dirname()](http://us2.php.net/manual/en/function.dirname.php)` function if necessary) to calculate the resulting path of the file.
+When you need to refer to another file within the project (e.g. to include it or read from disk), please use PHP  `__DIR__` [magic constant](http://us2.php.net/manual/en/language.constants.predefined.php) (with [`dirname()`](http://us2.php.net/manual/en/function.dirname.php) function if necessary) to calculate the resulting path of the file.
 
 For example to include `file2.php` located in the same folder:
 ```php
