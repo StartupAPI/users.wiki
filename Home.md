@@ -14,7 +14,7 @@ It also serves as a collection of information around various topics of interest 
 * [Sample Facebook Application](https://startupapi.com/samples/facebook-app/), code [on Github](https://github.com/StartupAPI/sample-facebook-application/blob/master/index.php)
 * [Sample Twitter Client](https://startupapi.com/samples/twitter/), code [on Github](https://github.com/StartupAPI/sample-twitter-client/blob/master/index.php)
 * [Sample Meetup Application](https://startupapi.com/samples/meetup/), code [on Github](https://github.com/StartupAPI/sample-meetup-app/blob/master/index.php)
-* [Sample Instagram Application](https://startupapi.com/samples/instagram/),, code [on Github](https://github.com/StartupAPI/sample-instagram-app/blob/master/index.php)
+* [Sample Instagram Application](https://startupapi.com/samples/instagram/), code [on Github](https://github.com/StartupAPI/sample-instagram-app/blob/master/index.php)
 
 ## For developers
 * [[Coding Style]]
