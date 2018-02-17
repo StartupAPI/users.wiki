@@ -106,18 +106,48 @@ You should now in a browser goto `http://yourwebsite.com/users` and complete the
 Start building your app by copying code from [sample.php](https://github.com/StartupAPI/users/blob/master/sample.php).
 
 ### Global code
-Basically, you'll need to include `users.php` above any other output
+Basically, you'll need to include `users.php` at the top of the file
 ```php
-<?php require_once(dirname(__FILE__).'/users/users.php'); ?>
+<?php
+require_once( __DIR__ . '/users/users.php');
 ```
 
-and then include a call to `StartupAPI::head()` function in your HTML `<head>` tag to include some global styles and scripts controlled by StartupAPI and it's modules.
+StartupAPI uses [Twig](https://twig.symfony.com/) templating library internally and you're encouraged to use it for your application as well as it lets you separate logic from presentation and supports field escaping by default which is important for security.
+
+Startup API already bundles Twig and initializes it upon load so all you need is to register your own templates with it.
+
 ```php
-<head>
-<?php StartupAPI::head() ?>
-...
-</head>
+<?php
+require_once( __DIR__ . '/users/users.php');
+StartupAPI::$template->getLoader()->addPath(__DIR__ . '/templates/', 'myapp');
 ```
+Twig uses a global template data object, you should start by getting values already initialized by StartupAPI and then build on it for your own pages. You can also reuse values already initialized which can save you some work.
+
+```php
+// start with global template data needed for Startup API menus and stuff
+$template_info = StartupAPI::getTemplateInfo();
+```
+
+After you added your own fields to the `$template_info` object, you can just call Twig's [`display()`](https://twig.symfony.com/doc/2.x/api.html#rendering-templates) method to render full template.
+
+```php
+// render tempalte as HTML
+StartupAPI::$template->display('@myapp/homepage.html.twig', $template_info);
+```
+
+This will render a Twig template located in `template/homepage.html.twig` file in your project.
+
+In order to use Statup API's menu system, including power strip with login/logout buttons, account management and etc. you can just extend base page template and fill content block with your page's content.
+```jinja
+{% extends '@startupapi/page.html.twig' %}
+{% block content %}
+<section>
+   <h1>My page</h1>
+   <p>This is the content of my project</p>
+</section>
+{% endblock %}
+```
+See [`page.html.twig`](https://github.com/StartupAPI/users/blob/master/themes/awesome/templates/page.html.twig) template for other blocks to override and Twig's [template documentation](https://twig.symfony.com/doc/2.x/templates.html) for syntax.
 
 ### Get a User
 and then use either <tt>User::get()</tt> static method to get a user object
@@ -132,7 +162,6 @@ $current_user = StartupAPI::getUser();
 or if you want to protect the page from anonymous users, use `User::require_login()` instead - this will automatically redirect to a login form and back to yout page after user successfully logged in or registered.
 
 ```php
-<?php
 /**
  * Get User object or redirect to login page if user is not logged in
  */
@@ -141,18 +170,10 @@ $current_user = StartupAPI::requireLogin();
 you can get numeric user ID to use in your data model by calling `getID()` method
 
 ```php
-<?php
 /**
  * Get user's unique ID
  */
 $user_id = $current_user->getID();
-```
-
-### Power Strip
-You will most likely want to show a login menu in the top-right corner of your page. You can do it by simply calling `StartupAPI::power_strip()` function like so:
-
-```php
-<?php StartupAPI::power_strip() ?>
 ```
 
 ### Use Accounts
@@ -160,7 +181,6 @@ It is recommended to use `Account`s instead of `User`s to associate your data. T
 
 Similarly to `User`s, `Account`s have unique integer IDs associated with them so you can display data associated with user's current account:
 ```php
-<?php
 /**
  * Get current Account object
  */
