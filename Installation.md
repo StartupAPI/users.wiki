@@ -135,7 +135,7 @@ After you added your own fields to the `$template_info` object, you can just cal
 StartupAPI::$template->display('@myapp/homepage.html.twig', $template_info);
 ```
 
-This will render a Twig template located in `template/homepage.html.twig` file in your project.
+This will render a Twig template located in `/templates/homepage.html.twig` file in your project.
 
 In order to use Statup API's menu system, including power strip with login/logout buttons, account management and etc. you can just extend base page template and fill content block with your page's content.
 ```jinja
