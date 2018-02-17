@@ -138,6 +138,7 @@ StartupAPI::$template->display('@myapp/homepage.html.twig', $template_info);
 This will render a Twig template located in `/templates/homepage.html.twig` file in your project.
 
 In order to use Statup API's menu system, including power strip with login/logout buttons, account management and etc. you can just extend base page template and fill content block with your page's content.
+
 ```jinja
 {% extends '@startupapi/page.html.twig' %}
 {% block content %}
@@ -148,6 +149,26 @@ In order to use Statup API's menu system, including power strip with login/logou
 {% endblock %}
 ```
 See [`page.html.twig`](https://github.com/StartupAPI/users/blob/master/themes/awesome/templates/page.html.twig) template for other blocks to override and Twig's [template documentation](https://twig.symfony.com/doc/2.x/templates.html) for syntax.
+
+### Styling and themes
+Startup API uses [Bootstrap v3](https://getbootstrap.com/docs/3.3/getting-started/) CSS framework for styling (in default `awesome` template theme) and can be a good starting point for your application.
+
+You can also configure different CSS themes provided by [Bootswatch](https://bootswatch.com/3/) project. In `users_config.php` file, set [`UserConfig::$bootstrapTheme`](https://github.com/StartupAPI/users/blob/master/default_config.php#L418) to one of the [theme names](https://github.com/StartupAPI/users/blob/master/default_config.php#L396) to choose a different theme.
+
+```php
+/**
+ * If specified, StartupAPI::head() will include this Twitter Bootstrap Theme instead of default one
+ */
+UserConfig::$bootstrapTheme = 'flatly';
+```
+
+Enabling dev mode in `users_config.php` (don't use it in production) will add theme drop-down to the power strip so you can pick and choose themes on a current page and to help you make your HTML code compatible in case you'll want to switch a theme later.
+
+```php
+UserConfig::$DEVMODE = TRUE;
+```
+
+See [theme example project](https://github.com/StartupAPI/theme-example) that only has [theme-specific configuration](https://github.com/StartupAPI/theme-example/blob/master/users_config.php) and showcases [Bootswatch themes](https://startupapi.com/samples/theme-example/).
 
 ### Get a User
 and then use either <tt>User::get()</tt> static method to get a user object
