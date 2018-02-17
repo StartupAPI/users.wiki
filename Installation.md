@@ -171,7 +171,7 @@ UserConfig::$DEVMODE = TRUE;
 See [theme example project](https://github.com/StartupAPI/theme-example) that only has [theme-specific configuration](https://github.com/StartupAPI/theme-example/blob/master/users_config.php) and showcases [Bootswatch themes](https://startupapi.com/samples/theme-example/).
 
 ### Get a User
-and then use either <tt>User::get()</tt> static method to get a user object
+and then use either <tt>StartupAPI::getUser()</tt> static method to get a user object
 
 ```php
 /**
@@ -180,7 +180,7 @@ and then use either <tt>User::get()</tt> static method to get a user object
 $current_user = StartupAPI::getUser();
 ```
 
-or if you want to protect the page from anonymous users, use `User::require_login()` instead - this will automatically redirect to a login form and back to yout page after user successfully logged in or registered.
+or if you want to protect the page from anonymous users, use `StartupAPI::requireLogin()` instead - this will automatically redirect to a login form and back to yout page after user successfully logged in or registered.
 
 ```php
 /**
