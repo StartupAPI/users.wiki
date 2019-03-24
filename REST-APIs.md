@@ -58,6 +58,9 @@ HTTP response code will also be set to a corresponding error code.
 }
 ```
 
+#### CSRF protection
+Basic CSRF protection is supported by checking for a custom `X-CSRF-token` request header with any value - this should be enough to ensure that the call is issued from the same origin.
+
 ***
 
 ## Implementing your own endpoints
