@@ -5,7 +5,7 @@ When you unpack the code into `users` folder, open it in your browser and instal
 ***
 
 ## Prerequisites
-Startup API uses [PHP 5.3.0](http://www.php.net/releases/#5.3.0) or newer, after all it was released on 6/30/2009.
+Startup API uses [PHP 5.4.0](http://www.php.net/releases/#5.4.0) or newer, after all it was released on 3/1/2012.
 
 It also requires a few common extensions that might not be installed on your LAMP server. Click the links for installation instructions:
 * [php-mysqli](http://www.php.net/manual/en/mysqli.installation.php) for support of more performant and secure MySQL interface
