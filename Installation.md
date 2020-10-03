@@ -9,7 +9,9 @@ Startup API uses [PHP 5.4.0](http://www.php.net/releases/#5.4.0) or newer, after
 
 It also requires a few common extensions that might not be installed on your LAMP server. Click the links for installation instructions:
 * [php-mysqli](http://www.php.net/manual/en/mysqli.installation.php) for support of more performant and secure MySQL interface
-* [php-mcrypt](http://www.php.net/manual/en/mcrypt.installation.php) encryption library for better security
+* One of the encryption libraries for better security
+  * [openssl](https://www.php.net/manual/en/book.openssl.php) standard openssl encryption library 
+  * [php-mcrypt](http://www.php.net/manual/en/mcrypt.installation.php) older encryption library not included as of PHP 7.2.0
 * [libcurl / cURL](http://www.php.net/manual/en/curl.installation.php) for various network operations
 * [php-mbstring](http://us.php.net/manual/en/mbstring.installation.php) for international strings support (user names, for example)
 
